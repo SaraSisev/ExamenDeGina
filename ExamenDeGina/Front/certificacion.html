@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificaciones | CertCode</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <style>
+      .cert-container {
+        max-width: 1000px;
+        margin: 30px auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 10px;
+      }
+
+      .cert-card {
+        background: white;
+        display: flex;
+        border-radius: 10px;
+        padding: 15px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        align-items: center;
+        transition: transform 0.2s ease;
+      }
+
+      .cert-card:hover {
+        transform: translateY(-4px);
+      }
+
+      .cert-card.disabled {
+        opacity: 0.6;
+        pointer-events: none;
+      }
+
+      .cert-img {
+        width: 150px;
+        height: 150px;
+        border-radius: 10px;
+        margin-right: 20px;
+        object-fit: cover;
+      }
+
+      .cert-info {
+        flex: 1;
+      }
+
+      .cert-info h2 {
+        margin-bottom: 5px;
+        color: #333;
+      }
+
+      .cert-info p {
+        margin: 4px 0;
+        color: #555;
+      }
+
+      .cert-buttons {
+        margin-top: 10px;
+      }
+
+      .btn-pagar, .btn-examen {
+        padding: 8px 15px;
+        margin-right: 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 500;
+      }
+
+      .btn-pagar {
+        background-color: #fe9a8b;
+        color: white;
+      }
+
+      .btn-examen {
+        background-color: #444;
+        color: white;
+      }
+
+      .btn-pagar:hover {
+        background-color: #f47b6c;
+      }
+
+      .btn-examen:hover {
+        background-color: #222;
+      }
+
+      .btn-pagar:disabled, .btn-examen:disabled {
+        background-color: #bbb;
+        cursor: not-allowed;
+      }
+    </style>
+</head>
+<body>
+        <header>
+        <div class="nav-left">
+            <a href="index.html">Inicio</a>
+            <a href="certificacion.html">certificaciones</a>
+            <a href="contactanos.html">contactanos</a>
+            <a href="nosotros.html">nosotros</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">
+                <img src="images/programacion-web (2).png" alt="CertCode Logo" class="logoP">
+            </a>
+        </div>
+        <div class="nav-right">
+            <span id="dia"></span>
+            <div id="userSettings">
+                <input type="checkbox" id="mostrarNombre" checked>
+                Mostrar nombre
+            </div>
+            <span id="userName" class="user-name"></span>
+            <button id="loginBtn" class="icon-btn">
+                <img src="images/acceso.png" alt="Iniciar sesión" class="login-icon">
+            </button>
+            <button id="logoutBtn" class="icon-btn">
+                <img src="images/cerrar-sesion.png" alt="Cerrar sesión" class="logout-icon">
+            </button>
+        </div>
+    </header>
+
+    <main id="certificaciones-container" class="cert-container">
+    <hr><hr>
+    <div class="cert-card">
+      <img src="images/c.jpg" alt="C#" class="cert-img">
+      <div class="cert-info">
+        <h2>Programación Orientada a Objetos con C#</h2>
+        <p><strong>Descripción:</strong> Aprende los fundamentos de la POO aplicados en C#.</p>
+        <p><strong>Ventajas:</strong> Amplía tus oportunidades laborales y domina frameworks actuales.</p>
+        <p><strong>Puntuación mínima:</strong> 8/8</p>
+        <p><strong>Tiempo para examen:</strong> 60 minutos</p>
+        <p><strong>Costo:</strong> $250 MXN</p>
+        <div class="cert-buttons">
+          <button id="btn-pagar" class="btn-pagar">Pagar</button>
+          <button id="btn-examen" class="btn-examen" disabled>Iniciar Examen</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-card disabled">
+      <img src="images/js.jpg" alt="JavaScript" class="cert-img">
+      <div class="cert-info">
+        <h2>JavaScript Moderno</h2>
+        <p><strong>Descripción:</strong> Domina el desarrollo moderno con ES6+ y buenas prácticas.</p>
+        <p><strong>Ventajas:</strong> Amplía tus oportunidades laborales y domina frameworks actuales.</p>
+        <p><strong>Puntuación mínima:</strong> 8/8</p>
+        <p><strong>Tiempo para examen:</strong> 60 minutos</p>
+        <p><strong>Costo:</strong> $250 MXN</p>
+        <p><strong>Disponible a partir de:</strong> 25 de febrero de 2026</p>
+        <div class="cert-buttons">
+          <button id="pagar-js" class="btn-pagar" disabled>Pagar</button>
+          <button id="examen-js" class="btn-examen" disabled>Iniciar Examen</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-card disabled">
+      <img src="images/html.jpg" alt="HTML5" class="cert-img">
+      <div class="cert-info">
+        <h2>Estructura y Maquetación Web con HTML5</h2>
+        <p><strong>Descripción:</strong> Aprende a estructurar contenido web de manera semántica y eficiente.</p>
+        <p><strong>Ventajas:</strong> Amplía tus oportunidades laborales y domina frameworks actuales.</p>
+        <p><strong>Puntuación mínima:</strong> 8/8</p>
+        <p><strong>Tiempo para examen:</strong> 60 minutos</p>
+        <p><strong>Costo:</strong> $250 MXN</p>
+        <p><strong>Disponible a partir de:</strong> 15 de diciembre de 2025</p>
+        <div class="cert-buttons">
+          <button class="btn-pagar" disabled>Pagar</button>
+          <button class="btn-examen" disabled>Iniciar Examen</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-card disabled">
+      <img src="images/css.jpg" alt="CSS3" class="cert-img">
+      <div class="cert-info">
+        <h2>Diseño Web con CSS3</h2>
+        <p><strong>Descripción:</strong> Crea interfaces atractivas y responsivas con CSS3 y animaciones modernas.</p>
+        <p><strong>Ventajas:</strong> Amplía tus oportunidades laborales y domina frameworks actuales.</p>
+        <p><strong>Puntuación mínima:</strong> 8/8</p>
+        <p><strong>Tiempo para examen:</strong> 60 minutos</p>
+        <p><strong>Costo:</strong> $250 MXN</p>
+        <p><strong>Disponible a partir de:</strong> 10 de enero de 2026</p>
+        <div class="cert-buttons">
+          <button class="btn-pagar" disabled>Pagar</button>
+          <button class="btn-examen" disabled>Iniciar Examen</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+    <footer>
+        <h1>CertCode — Certifica tu conocimiento</h1>
+        <h3><i>Síguenos en Instagram</i></h3>
+        <a href="https://www.instagram.com/cert_code/"><i class="fa-brands fa-instagram" ></i></a>
+    </footer>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+        <span class="close" id="closeModal">&times;</span>
+        <h2>Iniciar Sesión</h2>
+        <form id="formLogin">
+            <input type="text" id="login" placeholder="Usuario" required>
+            <input type="password" id="password" placeholder="Contraseña" required>
+            <input type="text" id="nombre" placeholder="Nombre" required>
+            <button type="submit">Enviar</button>
+        </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+[ 
+    { "cuenta": "Frias",     "contrasena": "kikin123",   "nombre": "Juan Manuel Frías Cortes"}, 
+    { "cuenta": "Sara",   "contrasena": "080705",   "nombre": "Sara Alexandra  Chamorro Cuevas" }, 
+    { "cuenta": "Gina",     "contrasena": "fortinaitialababayi",   "nombre": "Georgina Manjarrez Balletseros" }, 
+    { "cuenta": "Milo",     "contrasena": "hector200",   "nombre": "Milaneso Cuevas Torres" }, 
+    { "cuenta": "Pachon",     "contrasena": "sobre100",   "nombre": "Fransisco Torres Torres" }, 
+    { "cuenta": "Canela",     "contrasena": "miedo300",   "nombre": "Camila Frias Rodrigez" }
+]

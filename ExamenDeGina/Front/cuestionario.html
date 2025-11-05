@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario C# | CertiCode</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <style>
+        .container-quiz {
+            max-width: 900px;
+            margin: 100px auto;
+            background-color: var(--blanco);
+            color: var(--gris-oscuro);
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            padding: 40px;
+            text-align: center;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .container-quiz h1 {
+            color: var(--rojo-medio);
+            margin-bottom: 25px;
+            font-size: 2rem;
+        }
+
+        .pregunta-card {
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: left;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .pregunta-card p {
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .pregunta-card label {
+            display: block;
+            margin: 6px 0;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .pregunta-card input[type="radio"] {
+            margin-right: 8px;
+            accent-color: var(--rojo-medio);
+        }
+
+        .pregunta-card label:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-iniciar, .btn-enviar, .btn-certificado {
+            background: linear-gradient(135deg, var(--rojo-medio), var(--rojo-vino));
+            color: var(--blanco);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            margin: 20px 10px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-iniciar:hover, .btn-enviar:hover, .btn-certificado:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        #resultado h2 {
+            text-align: center;
+            color: var(--blanco);
+            margin-bottom: 20px;
+        }
+
+        .resultado-detalle {
+            background-color: rgba(255,255,255,0.08);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .correcto {
+            color: #00e676;
+            font-weight: bold;
+        }
+
+        .incorrecto {
+            color: #ff5252;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .container-quiz {
+                padding: 25px;
+            }
+            .pregunta-card {
+                padding: 18px;
+            }
+            .btn-iniciar, .btn-enviar, .btn-certificado {
+                width: 100%;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-left">
+            <a href="index.html">Inicio</a>
+            <a href="certificacion.html">Certificaciones</a>
+            <a href="contactanos.html">Contáctanos</a>
+            <a href="nosotros.html">Nosotros</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">
+                <img src="images/programacion-web (2).png" alt="CertCode Logo" class="logoP">
+            </a>
+        </div>
+        <div class="nav-right">
+            <span id="dia"></span>
+            <div id="userSettings">
+                <input type="checkbox" id="mostrarNombre" checked>
+                Mostrar nombre
+            </div>
+            <span id="userName" class="user-name"></span>
+            <button id="loginBtn" class="icon-btn">
+                <img src="images/acceso.png" alt="Iniciar sesión" class="login-icon">
+            </button>
+            <button id="logoutBtn" class="icon-btn">
+                <img src="images/cerrar-sesion.png" alt="Iniciar sesión" class="logout-icon">
+            </button>
+        </div>
+    </header>
+
+    <div class="container-quiz">
+        <h1>Cuestionario de C#</h1>
+        
+        <button id="btnIniciar" class="btn-iniciar">Comenzar Cuestionario</button>
+        
+        <form id="formularioCuestionario">
+            <div id="listaPreguntas"></div>
+            <button type="submit" id="btn-enviar" class="btn-enviar" style="display:none;">Enviar Respuestas</button>
+        </form>
+        
+        <div id="resultado"></div>
+
+        <button id="btnCertificado" class="btn-certificado" style="display: none;">
+        Obtener Certificado
+    </button>
+    </div>
+
+    <footer>
+        <h1>CertCode — Certifica tu conocimiento</h1>
+        <h3><i>Síguenos en Instagram</i></h3>
+        <a href="https://www.instagram.com/cert_code/"><i class="fa-brands fa-instagram"></i></a>
+    </footer>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <form id="formLogin">
+                <input type="text" id="login" placeholder="Usuario" required>
+                <input type="password" id="password" placeholder="Contraseña" required>
+                <input type="text" id="nombre" placeholder="Nombre" required>
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/app.js"></script>
+    <script src="js/cuestionario.js"></script>
+</body>
+</html>

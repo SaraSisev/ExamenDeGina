@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificado | CertCode</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">    
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: #eee;
+            margin: 0;
+        }
+
+        .container-certificado {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 2rem;
+        }
+
+        .contenedor {
+            position: relative;
+            width: 800px;
+            max-width: 100%;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .contenedor img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .texto {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            font-family: 'Times New Roman', serif;
+            color: #000;
+        }
+
+        .nombre {
+            top: 330px; 
+            font-size: 36px;
+            font-style: italic;
+            color: #000;
+        }
+
+        .fecha {
+            top: 414px; 
+            font-size: 15px; 
+            color: #333;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        #descargar {
+            background: linear-gradient(135deg, var(--rojo-medio), var(--rojo-vino));
+            color: var(--blanco);
+            border: none;
+            padding: 14px 36px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        #descargar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            background: linear-gradient(135deg, var(--rojo-vino), var(--rojo-medio));
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-left">
+            <a href="index.html">Inicio</a>
+            <a href="certificacion.html">Certificaciones</a>
+            <a href="contactanos.html">Contáctanos</a>
+            <a href="nosotros.html">Nosotros</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">
+                <img src="images/programacion-web (2).png" alt="CertCode Logo" class="logoP">
+            </a>
+        </div>
+        <div class="nav-right">
+            <span id="dia"></span>
+            <div id="userSettings" style="display: none;">
+                <input type="checkbox" id="mostrarNombre" checked>
+                Mostrar nombre
+            </div>
+            <span id="userName" class="user-name"></span>
+            <button id="loginBtn" class="icon-btn">
+                <img src="images/acceso.png" alt="Iniciar sesión" class="login-icon">
+            </button>
+            <button id="logoutBtn" class="icon-btn">
+                <img src="images/cerrar-sesion.png" alt="Cerrar sesión" class="logout-icon">
+            </button>
+        </div>
+    </header>
+    <div class="container-certificado">
+        <div class="contenedor">
+            <img src="images/certificado_img.png" alt="Certificado">
+            <div id="nombre" class="texto nombre">Elena Paula</div>
+            <div id="fecha" class="texto fecha">12/06/2030</div>
+        </div>
+
+        <button id="descargar">Descargar Certificado</button>
+    </div>
+
+    <footer>
+        <h1>CertCode — Certifica tu conocimiento</h1>
+        <h3><i>Síguenos en Instagram</i></h3>
+        <a href="https://www.instagram.com/cert_code/"><i class="fa-brands fa-instagram"></i></a>
+    </footer>
+
+    <script>
+        // Datos del certificado
+        const datos = {
+            nombre: localStorage.getItem('userRealName') || "Sara Alexandra Chamorro Cuevas",
+            fecha: "Aguascalientes, Ags - " + new Date().toLocaleDateString("es-ES")
+        };
+
+        document.getElementById("nombre").textContent = datos.nombre;
+        document.getElementById("fecha").textContent = datos.fecha;
+    </script>
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/app.js"></script>
+    <script src="js/certificado.js"></script>
+</body>
+</html>

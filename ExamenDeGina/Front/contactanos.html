@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contáctanos | CertCode</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">    
+    <link rel="icon" type="image/png" href="images/favicon.png">
+</head>
+<body>
+        <header>
+        <div class="nav-left">
+            <a href="index.html">Inicio</a>
+            <a href="certificacion.html">Certificaciones</a>
+            <a href="contactanos.html" class="activo">Contáctanos</a>
+            <a href="nosotros.html">Nosotros</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">
+                <img src="images/programacion-web (2).png" alt="CertCode Logo" class="logoP">
+            </a>
+        </div>
+        <div class="nav-right">
+            <span id="dia"></span>
+            <div id="userSettings">
+                <input type="checkbox" id="mostrarNombre" checked>
+                Mostrar nombre
+            </div>
+            <span id="userName" class="user-name"></span>
+            <button id="loginBtn" class="icon-btn">
+                <img src="images/acceso.png" alt="Iniciar sesión" class="login-icon">
+            </button>
+            <button id="logoutBtn" class="icon-btn">
+                <img src="images/cerrar-sesion.png" alt="Iniciar sesión" class="logout-icon">
+            </button>
+        </div>
+    </header>
+
+    <main style="margin-top: 120px; text-align: center; padding: 20px;">
+    <section class="contacto">
+      <h1>Contáctanos</h1>
+      <p>¿Tienes alguna duda o sugerencia? ¡Nos encantaría escucharte!</p>
+
+      <form id="contactForm" class="formulario-contacto">
+        <input type="text" id="contactNombre" name="nombre" placeholder="Tu nombre" required>
+        <input type="email" id="contactCorreo" name="correo" placeholder="Tu correo electrónico" required>
+        <textarea id="contactMensaje" name="mensaje" placeholder="Escribe tu mensaje aquí..." required></textarea>
+        <button type="submit">Enviar Mensaje</button>
+      </form>
+    </section>
+  </main>
+
+
+    <footer>
+        <h1>CertCode — Certifica tu conocimiento</h1>
+        <h3><i>Síguenos en Instagram</i></h3>
+        <a href="https://www.instagram.com/cert_code/"><i class="fa-brands fa-instagram" ></i></a>
+    </footer>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+        <span class="close" id="closeModal">&times;</span>
+        <h2>Iniciar Sesión</h2>
+        <form id="formLogin">
+            <input type="text" id="login" placeholder="Usuario" required>
+            <input type="password" id="password" placeholder="Contraseña" required>
+            <input type="text" id="nombre" placeholder="Nombre" required>
+            <button type="submit">Enviar</button>
+        </form>
+        </div>
+    </div>
+
+    <script>
+        const formContacto = document.getElementById("contactForm");
+
+        formContacto.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const data = {
+            nombre: formContacto.nombre.value,
+            correo: formContacto.correo.value,
+            mensaje: formContacto.mensaje.value
+        };
+
+        try {
+            const res = await fetch("http://localhost:3000/api/contacto", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+            });
+
+            const result = await res.json();
+            console.log("Enviado al servidor:", result.datos); // aparece en navegador
+
+            if (res.ok) {
+            Swal.fire("Mensaje Enviado", "Gracias por contactarnos. Te responderemos pronto.", "success");
+            formContacto.reset();
+            } else {
+            Swal.fire("Error", "No se pudo enviar el mensaje", "error");
+            }
+        } catch (err) {
+            Swal.fire("Error", "No se pudo conectar con el servidor", "error");
+            console.error(err);
+        }
+        });
+    </script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
